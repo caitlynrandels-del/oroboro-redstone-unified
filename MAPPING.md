@@ -102,6 +102,27 @@ Here, each component rides its own rail:
 | 1–100 | 42 | 42 mod 16 = **10**: strength floor added onto every *uniform* `?` gate |
 | d20 | 17 | 17 mod 16 = **1**: strength floor added onto every *jitter* `?` gate (local drift) |
 
+### Named tracks (raw symbolic input; no biological or genetic reading, no claims)
+
+Both are stored verbatim in `life_chance.json` under `named_tracks`.
+
+| Track | Verbatim | Rule | Strengths |
+|---|---|---|---|
+| `chanceBeckham` | "24 chanceBeckham 42" | numbers → n mod 16 | 8, 10 |
+| `allele_combo` (label "Allele combo dna mRNA") | "wwwbcrcbwwcmaxmacberedaswepl" | letters a=0 … z=25 → mod 16 | 6 6 6 1 2 1 2 1 6 6 2 12 0 7 12 0 2 1 4 1 4 3 0 2 6 4 15 11 |
+
+**Circuit: a redstone sequencer per named track.**
+- A ring of 4-tick **repeaters** (2 stages for chanceBeckham, 28 for allele_combo) carries one 4-tick pulse from a **button**.
+- Each stage gates a constant **dust** line of that step's strength (**subtract comparator** minus a **torch** NOT of the stage). The stages **OR** onto one output line, so the output steps through her sequence every 4 ticks and loops.
+- The dust joint that starts the ring adds 1 tick per lap, so there is a 1-tick 0 between laps. That is real redstone timing, left in.
+
+**Feed:**
+- `chanceBeckham` ORs into the line sent to every **coin** `?` gate, next to track 0's strength 9.
+- `allele_combo` ORs into the line sent to every **uniform** `?` gate, next to track 0's floor 10.
+- Both pass only while track 0 is live (lever Heads AND the track-0 coin).
+
+**Added gates:** 30 repeaters, 2 buttons, 30 comparators and torch/dust. A life-chance build totals 3,137 gates.
+
 ### Wiring
 
 - **The live signal:** live = lever AND track-0 coin, built from torches and dust.
@@ -110,10 +131,12 @@ Here, each component rides its own rail:
 
 **Added gates:** 1 lever, 1 fuzzy, 160 dust (one per fuzzy gate), 3 comparators and a few torches/dust. The total goes from 2,863 to about 3,034.
 
-### Effect seen (one sample run)
+### Effect seen (one sample run, before the named tracks were added)
 
 Arrivals rise sharply, because the track-0 line ORs onto the 0.5 `?` arrival coins about 68% of the time. Commit, buffer, recycle and re-seat counts were several times the default runs; isolations were similar (62). Torch burnouts rose to 250 (default runs: about 90–130), from the busier lines.
 
 The same rules as before still never fired: AcceptHumanPain, RerouteFrustration, InternalDiagnosticFirst and the tension switch. The inversion test still held on every tick.
 
 This is one run, and it can't be replayed. The effect sizes are illustrative only.
+
+With the named tracks added, one run gave: commit 46, buffer 204, recycle 179, re-seat 171, isolations 75, torch burnouts 209. The inversion test held on every tick, and the same rules still never fired. Again, this is one run and can't be replayed.

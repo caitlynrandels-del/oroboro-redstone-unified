@@ -82,8 +82,19 @@ This mode adds a "life chance" input to every fuzzy gate. The draws are complete
 - **Audit, not replay:** a life-chance run can't be reproduced. Every draw on every track is written to `out/life_chance_tracks_<UTC time>-<id>.json` so the run can be audited.
 - **Default unchanged:** without the flag, nothing changes. The three default samples above were re-run after this was added and came out byte-identical, reports included.
 
-Sample life-chance run (161 tracks, 8,080 draws logged in `out/life_chance_tracks_20261129T040333Z-d39d19.json`):
+- **Named tracks:** two more inputs Caitlyn gave are stored verbatim in `life_chance.json` and carried next to track 0. They are raw symbolic input only, with no biological or genetic reading and no claims.
+
+  | Track | Her input | Strengths |
+  |---|---|---|
+  | `chanceBeckham` | "24 chanceBeckham 42" | 24, 42 mod 16 = 8, 10 |
+  | `allele_combo` (labeled "Allele combo dna mRNA") | "wwwbcrcbwwcmaxmacberedaswepl" | each letter a=0 … z=25, mod 16 (28 steps) |
+
+  Each named track plays its sequence through a ring of 4-tick repeaters (a redstone sequencer) and loops. While track 0 is live, `chanceBeckham` is added onto the line to every coin `?` gate, and `allele_combo` onto the line to every uniform `?` gate.
+
+Sample life-chance run with the named tracks (161 random tracks + track 0 + 2 named tracks, 8,080 draws logged in `out/life_chance_tracks_20261129T040512Z-66aaee.json`):
 
 ```
-MJ%867d7U8YD%UI%7QBhugvGHIAxuV?S*SMRV6zjew+06RQZTme=yZ!6uHylniqkZH>QMo5DtmKRZlm.=cAk5*^rwNO@1zfMEGEAAsrzmntBRO
+DrY#>d58@RZ#%~81*N>H
 ```
+
+`out/life_chance_tracks_20261129T040333Z-d39d19.json` is the audit log of an earlier life-chance run, made before the named tracks were added. Its output was `MJ%867d7U8YD%UI%7QBhugvGHIAxuV?S*SMRV6zjew+06RQZTme=yZ!6uHylniqkZH>QMo5DtmKRZlm.=cAk5*^rwNO@1zfMEGEAAsrzmntBRO`.

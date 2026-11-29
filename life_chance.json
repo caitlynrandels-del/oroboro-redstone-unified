@@ -6,5 +6,20 @@
   "d20": 17,
   "d6": 5,
   "coin": "Heads",
-  "hex32": "7F3A9C21"
+  "hex32": "7F3A9C21",
+  "named_tracks": {
+    "chanceBeckham": {
+      "label": "chanceBeckham",
+      "raw": "24 chanceBeckham 42",
+      "numbers": [
+        24,
+        42
+      ]
+    },
+    "allele_combo": {
+      "label": "Allele combo dna mRNA",
+      "raw": "wwwbcrcbwwcmaxmacberedaswepl"
+    }
+  },
+  "_label_named_tracks": "Two more inputs Caitlyn gave, stored verbatim as raw symbolic input. No biological or genetic meaning is read into them."
 }

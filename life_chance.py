@@ -26,11 +26,22 @@ TRACK 0 - the origin: Caitlyn's own 7 draws (life_chance.json), used as-is:
   (lever + torch AND). The track-0 coin's own flips also come from os.urandom.
   The line is OR'd onto each fuzzy gate with one block of dust, and every block that
   read that fuzzy gate now reads the dust instead. That is the "added to all".
-Only redstone primitives are used: lever, dust, comparator, torch, fuzzy.
+NAMED TRACKS - two more inputs she gave, stored verbatim in life_chance.json and
+treated as raw symbolic input only (no biological or genetic reading, no claims):
+  chanceBeckham  "24 chanceBeckham 42" -> numbers 24, 42 -> n mod 16 -> strengths 8, 10
+  allele_combo   ("Allele combo dna mRNA") "wwwbcrcbwwcmaxmacberedaswepl"
+                 -> each letter (a=0, b=1, ... z=25) mod 16 -> one strength per letter (28 steps)
+  Each named track is a redstone SEQUENCER: a ring of 4-tick repeaters carrying one
+  4-tick pulse (started by a button). Each stage gates a constant dust line of that
+  step's strength (subtract comparator minus NOT stage); the stages OR onto one dust
+  line = the track's output, which steps through her sequence every 4 ticks and loops.
+  While track 0 is live, chanceBeckham is OR'd onto the line to every coin '?' gate
+  and allele_combo onto the line to every uniform '?' gate.
+Only redstone primitives are used: lever, button, dust, repeater, comparator, torch, fuzzy.
 Speculative modeling only. No clinical, biological or engineering claims.
 """
 import json, os, random, time
-from redstone import Lever, Dust, Fuzzy, Container, FixSyntaxChannel
+from redstone import Lever, Button, Dust, Repeater, Fuzzy, Container, FixSyntaxChannel
 from unified import build as build_unified
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +70,26 @@ def rule(draws):
         uniform_floor=int(draws["draw_1_to_100"]) % 16,
         jitter_floor=int(draws["d20"]) % 16,
     )
+
+
+def named_strengths(track):
+    """Stated rule: numbers -> n mod 16; otherwise letters a=0..z=25 -> mod 16."""
+    if track.get("numbers"):
+        return [int(n) % 16 for n in track["numbers"]]
+    return [(ord(ch) - ord("a")) % 16 for ch in track["raw"].lower() if "a" <= ch <= "z"]
+
+
+def sequencer(c, name, strengths):
+    """Ring of 4-tick repeaters with one 4-tick pulse; stage i gates constant strengths[i]."""
+    w, grp = c.w, "life_chance_" + name
+    start = c.g(grp, Button(w, (0,), 4, f"{name}_start"))
+    stages = []
+    for i in range(len(strengths)):
+        stages.append(c.g(grp, Repeater(w, None, 4, name=f"{name}_stage{i}")))
+    for i, r in enumerate(stages):
+        r.inp = stages[i - 1] if i else c.OR([stages[-1], start], grp)
+    taps = [c.sub(c.const(s, grp), c.NOT(st, grp), grp) for s, st in zip(strengths, stages)]
+    return c.OR(taps, grp)
 
 
 class _Rail:
@@ -125,9 +156,16 @@ def build(seed, sponge=True, draws=None):
     put_on_track(coin, 0, log)
     live = c.AND([lever, coin], "life_chance")
     off = c.NOT(live, "life_chance")
+    named = {}
+    for key, tr in (draws.get("named_tracks") or {}).items():
+        st = named_strengths(tr)
+        named[key] = dict(label=tr.get("label", key), raw=tr["raw"], strengths=st,
+                          out=sequencer(c, key, st))
+    cb = [named["chanceBeckham"]["out"]] if "chanceBeckham" in named else []
+    al = [named["allele_combo"]["out"]] if "allele_combo" in named else []
     lines = {
-        "coin": c.sub(c.const(R["coin_strength"], "life_chance"), off, "life_chance"),
-        "uniform": c.sub(c.const(R["uniform_floor"], "life_chance"), off, "life_chance"),
+        "coin": c.sub(c.OR([c.const(R["coin_strength"], "life_chance")] + cb, "life_chance"), off, "life_chance"),
+        "uniform": c.sub(c.OR([c.const(R["uniform_floor"], "life_chance")] + al, "life_chance"), off, "life_chance"),
         "jitter": c.sub(c.const(R["jitter_floor"], "life_chance"), off, "life_chance"),
     }
     # ---- tracks 1..N: one per fuzzy gate, each its own crypto stream, each fed track 0 ----
@@ -137,7 +175,9 @@ def build(seed, sponge=True, draws=None):
         mix = c.g("life_chance", Dust(w, [f, lines[f.mode]], 0, f"track{k}+origin"))
         added.append(mix)
         _rewire(w, f, mix, skip=set(added))
-    c.parts["life_chance"] = dict(rule=R, draws=draws, tracks=log, n_tracks=len(log))
+    c.parts["life_chance"] = dict(rule=R, draws=draws, tracks=log, n_tracks=len(log),
+                                  named={k: {kk: vv for kk, vv in v.items() if kk != "out"} for k, v in named.items()},
+                                  named_out={k: v["out"] for k, v in named.items()})
     return c
 
 
@@ -152,6 +192,6 @@ def write_log(c, seed, text, outdir=None):
         json.dump(dict(
             note="Life-chance run. Draws are from os.urandom and cannot be reproduced; this file is the audit record.",
             output=text, build_seed=seed, track0_origin_draws=lc["draws"], track0_rule=lc["rule"],
-            n_tracks=lc["n_tracks"], n_draws=sum(len(t["draws"]) for t in lc["tracks"]),
+            named_tracks=lc["named"], n_tracks=lc["n_tracks"], n_draws=sum(len(t["draws"]) for t in lc["tracks"]),
             tracks=lc["tracks"]), f, separators=(",", ":"))
     return path
