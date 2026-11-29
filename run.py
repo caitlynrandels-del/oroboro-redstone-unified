@@ -5,6 +5,7 @@
   python3 run.py --seed 7        # repeatable
   python3 run.py --report        # also print gate inventory and what fired
   python3 run.py --sponge off    # sponge lever off (report with and without)
+  python3 run.py --life-chance   # her draws as track 0 + every fuzzy gate on its own crypto track
 Speculative modeling only. No clinical, biological or engineering claims.
 """
 import argparse, json, os, sys
@@ -14,8 +15,12 @@ from redstone import Torch, Fuzzy, StickyPiston, Container
 GLYPHS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789?!~*^%&#@+=<>;:."
 
 
-def run(seed, ticks=400, sponge=True):
-    c = build(seed, sponge)
+def run(seed, ticks=400, sponge=True, life_chance=False):
+    if life_chance:
+        import life_chance as LC          # opt-in only; default path below is unchanged
+        c = LC.build(seed, sponge)
+    else:
+        c = build(seed, sponge)
     w, L, P = c.w, c.parts["lamps"], c.parts
     stream, fired = [], dict(commit=0, buffer=0, recycle=0, reseat=0, accept_human_pain=0, reroute_frustration=0, lowH=0, tension_mode=0,
                              incoherent=0, inversion_fail=0, matched_ticks=0)
@@ -59,6 +64,9 @@ def run(seed, ticks=400, sponge=True):
         dream_catcher_repaired_edges_end=sum(1 for r in P["repairs"] if w.out[r.id] > 0),
         locked_edges_end_strength=w.out[P["locked"].id],
     )
+    if life_chance:
+        report["life_chance_tracks"] = c.parts["life_chance"]["n_tracks"]
+        report["life_chance_log"] = LC.write_log(c, seed, text)
     return text, report
 
 
@@ -68,10 +76,14 @@ def main():
     ap.add_argument("--ticks", type=int, default=400)
     ap.add_argument("--sponge", choices=["on", "off"], default="on")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--life-chance", action="store_true",
+                    help="track 0 = Caitlyn's life_chance.json draws added to all; every fuzzy gate on its own os.urandom track")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else int.from_bytes(os.urandom(4), "big")
-    text, rep = run(seed, a.ticks, a.sponge == "on")
+    text, rep = run(seed, a.ticks, a.sponge == "on", a.life_chance)
     print(text)
+    if a.life_chance and not a.report:
+        print(f"[life chance] {rep['life_chance_tracks']} tracks logged to {os.path.relpath(rep['life_chance_log'])}", file=sys.stderr)
     if a.report:
         print(json.dumps(rep, indent=1), file=sys.stderr)
 
