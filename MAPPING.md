@@ -75,3 +75,45 @@ This matches the known gap that PrinciplesGate is wired but doesn't trigger at t
 ## Output
 
 **Output encoding:** this is plumbing, not logic. When either output observer fires (on a change in the recombined total or the Levy pulse), `run.py` turns the current lamp strengths into one glyph. The length (20–110 characters) is drawn once by the fuzzy RNG, and output is hard-capped at 119 characters. The text is deliberately nonsense.
+
+## Life chance (opt-in, `--life-chance`): `life_chance.py` + `life_chance.json`
+
+This mode was added afterwards. `unified.py` and `redstone.py` are unchanged; `run.py` only gained the flag. The default path is byte-identical: all three default samples and their reports were re-checked.
+
+### "Tracks"
+
+The name follows the launch case study's usage. There, a track is the rail a run rides on: the "no-track" pad runs versus the evac-tube "track", the "in-track" side pulse, and a repeater as a later push on the same line.
+
+Here, each component rides its own rail:
+- **Tracks 1–160:** each fuzzy `?` gate gets its own independent entropy stream from `os.urandom` (`random.SystemRandom`, the same source as Python `secrets`). There is no shared seed and no shared stream.
+- **Pacing:** each track keeps the fuzzy gate's repeater pacing, re-resolving every 8 ticks (two 4-tick repeaters).
+- **Output length:** the run-level draw also moves onto a crypto stream.
+- **Audit log:** every resolution on every track is logged as `[tick, strength]` to `out/life_chance_tracks_*.json`. Runs are auditable, not reproducible.
+
+### Track 0, the origin: Caitlyn's draws, mapped by a fixed rule
+
+| Her draw | Value | Becomes |
+|---|---|---|
+| coin | Heads | `track0_coin_lever` ON (Tails would be OFF, so no line is added) |
+| 0.0–1.0 | 0.68419274 | probability of the track-0 life-chance fuzzy coin |
+| d6 | 5 | the track-0 coin re-resolves every 5 ticks |
+| 32-bit hex | 7F3A9C21 | track-0 id; coin phase = 0x7F3A9C21 mod 5 = 4 |
+| 0–99 | 73 | 73 mod 16 = **9**: strength added onto every *coin* `?` gate |
+| 1–100 | 42 | 42 mod 16 = **10**: strength floor added onto every *uniform* `?` gate |
+| d20 | 17 | 17 mod 16 = **1**: strength floor added onto every *jitter* `?` gate (local drift) |
+
+### Wiring
+
+- **The live signal:** live = lever AND track-0 coin, built from torches and dust.
+- **Three line strengths:** each is a constant dust line minus NOT(live), using a subtract comparator. So a line carries its strength only while live.
+- **"Added to all":** each of the 160 fuzzy gates gets one block of dust that ORs its own track with the matching line. Every block that read the fuzzy gate now reads that dust. That is plain re-wiring, with no new logic.
+
+**Added gates:** 1 lever, 1 fuzzy, 160 dust (one per fuzzy gate), 3 comparators and a few torches/dust. The total goes from 2,863 to about 3,034.
+
+### Effect seen (one sample run)
+
+Arrivals rise sharply, because the track-0 line ORs onto the 0.5 `?` arrival coins about 68% of the time. Commit, buffer, recycle and re-seat counts were several times the default runs; isolations were similar (62). Torch burnouts rose to 250 (default runs: about 90–130), from the busier lines.
+
+The same rules as before still never fired: AcceptHumanPain, RerouteFrustration, InternalDiagnosticFirst and the tension switch. The inversion test still held on every tick.
+
+This is one run, and it can't be replayed. The effect sizes are illustrative only.
