@@ -1,0 +1,152 @@
+arrive_p0.1            n= 20 arrivals=16.6 colonize=1.6 fail=10.9 clear=5.0 isolations=65.6 torch_burnouts=92.0 observable_sum=2517.5 sponge_sum=5707.9 chars=63.8
+arrive_p0.25           n= 20 arrivals=35.6 colonize=3.2 fail=22.6 clear=11.0 isolations=65.6 torch_burnouts=98.0 observable_sum=2517.5 sponge_sum=5707.9 chars=63.8
+arrive_p0.5            n= 20 arrivals=48.7 colonize=5.1 fail=30.6 clear=14.6 isolations=65.6 torch_burnouts=105.5 observable_sum=2517.5 sponge_sum=5707.9 chars=63.8
+arrive_p0.75           n= 20 arrivals=35.7 colonize=3.1 fail=24.4 clear=8.9 isolations=65.6 torch_burnouts=102.2 observable_sum=2517.5 sponge_sum=5707.9 chars=63.8
+arrive_p0.9            n= 20 arrivals=18.1 colonize=1.6 fail=12.8 clear=5.0 isolations=65.6 torch_burnouts=101.0 observable_sum=2517.5 sponge_sum=5707.9 chars=63.8
+default                n= 50 arrivals=48.3 colonize=4.8 fail=30.4 clear=14.7 isolations=65.6 torch_burnouts=106.7 observable_sum=2499.3 sponge_sum=5707.3 chars=69.6
+default_noburn         n= 30 arrivals=47.7 colonize=4.4 fail=28.6 clear=11.2 isolations=66.6 torch_burnouts=0.0 observable_sum=2529.5 sponge_sum=5700.0 chars=68.8
+default_sponge_off     n= 50 arrivals=48.3 colonize=4.8 fail=30.4 clear=14.7 isolations=66.0 torch_burnouts=106.3 observable_sum=2500.2 sponge_sum=0.0 chars=69.6
+lc_full                n= 50 arrivals=542.6 colonize=85.4 fail=277.6 clear=221.2 isolations=65.1 torch_burnouts=289.5 observable_sum=2374.7 sponge_sum=5706.3 chars=62.0
+lc_no_allele           n= 50 arrivals=545.6 colonize=90.1 fail=275.7 clear=235.6 isolations=66.7 torch_burnouts=292.2 observable_sum=2400.0 sponge_sum=5707.6 chars=70.0
+lc_no_chanceBeckham    n= 50 arrivals=365.8 colonize=44.6 fail=205.2 clear=149.8 isolations=65.4 torch_burnouts=205.2 observable_sum=2413.7 sponge_sum=5706.1 chars=65.4
+lc_no_named            n= 50 arrivals=391.7 colonize=50.9 fail=214.8 clear=159.1 isolations=65.4 torch_burnouts=209.3 observable_sum=2365.3 sponge_sum=5706.0 chars=64.8
+lc_noburn              n= 30 arrivals=193.1 colonize=26.3 fail=134.4 clear=41.1 isolations=62.1 torch_burnouts=0.0 observable_sum=2548.0 sponge_sum=5697.9 chars=60.0
+lc_sponge_off          n= 30 arrivals=562.2 colonize=88.6 fail=295.2 clear=235.0 isolations=66.4 torch_burnouts=306.1 observable_sum=2392.1 sponge_sum=0.0 chars=76.6
+lc_track0_only         n= 50 arrivals=547.9 colonize=95.5 fail=283.0 clear=221.4 isolations=64.4 torch_burnouts=294.0 observable_sum=2463.2 sponge_sum=5707.2 chars=70.3
+lc_tracks_only         n= 50 arrivals=50.0 colonize=4.6 fail=32.7 clear=15.3 isolations=64.6 torch_burnouts=102.8 observable_sum=2462.4 sponge_sum=5708.2 chars=66.9
+
+## default vs default_sponge_off (paired seeds)
+  arrivals         mean_a=48.32 mean_b=48.32 mean_diff=0 identical=50 n=50 p=1
+  colonize         mean_a=4.82 mean_b=4.82 mean_diff=0 identical=50 n=50 p=1
+  fail             mean_a=30.4 mean_b=30.4 mean_diff=0 identical=50 n=50 p=1
+  clear            mean_a=14.72 mean_b=14.72 mean_diff=0 identical=50 n=50 p=1
+  isolations       mean_a=65.58 mean_b=66 mean_diff=-0.42 identical=29 n=50 p=0.1497
+  torch_burnouts   mean_a=106.7 mean_b=106.3 mean_diff=0.44 identical=34 n=50 p=0.6217
+  observable_sum   mean_a=2499 mean_b=2500 mean_diff=-0.92 identical=29 n=50 p=0.7542
+  chars            mean_a=69.56 mean_b=69.56 mean_diff=0 identical=50 n=50 p=1
+
+## lc_full vs lc_sponge_off
+  arrivals         mean_a=542.6 mean_b=562.2 p=0.1879
+  colonize         mean_a=85.4 mean_b=88.63 p=0.8658
+  fail             mean_a=277.6 mean_b=295.2 p=0.04111
+  clear            mean_a=221.2 mean_b=235 p=0.1495
+  isolations       mean_a=65.08 mean_b=66.43 p=0.3417
+  torch_burnouts   mean_a=289.5 mean_b=306.1 p=0.1929
+  observable_sum   mean_a=2375 mean_b=2392 p=0.8972
+  chars            mean_a=62 mean_b=76.6 p=0.02388
+
+## lc_full vs default
+  arrivals         mean_a=542.6 mean_b=48.32 p=6.766e-18
+  colonize         mean_a=85.4 mean_b=4.82 p=6.3e-18
+  fail             mean_a=277.6 mean_b=30.4 p=6.849e-18
+  clear            mean_a=221.2 mean_b=14.72 p=6.759e-18
+  isolations       mean_a=65.08 mean_b=65.58 p=0.8413
+  torch_burnouts   mean_a=289.5 mean_b=106.7 p=7.004e-18
+  observable_sum   mean_a=2375 mean_b=2499 p=0.01282
+  chars            mean_a=62 mean_b=69.56 p=0.19
+
+## lc_tracks_only (lever off) vs default
+  arrivals         mean_a=50.04 mean_b=48.32 p=0.2855
+  colonize         mean_a=4.56 mean_b=4.82 p=0.3943
+  fail             mean_a=32.68 mean_b=30.4 p=0.08388
+  clear            mean_a=15.3 mean_b=14.72 p=0.5965
+  isolations       mean_a=64.58 mean_b=65.58 p=0.4173
+  torch_burnouts   mean_a=102.8 mean_b=106.7 p=0.2261
+  observable_sum   mean_a=2462 mean_b=2499 p=0.3574
+  chars            mean_a=66.92 mean_b=69.56 p=0.6783
+
+## lc_track0_only (no crypto) vs lc_full
+  arrivals         mean_a=547.9 mean_b=542.6 p=0.6417
+  colonize         mean_a=95.52 mean_b=85.4 p=0.08168
+  fail             mean_a=283 mean_b=277.6 p=0.5395
+  clear            mean_a=221.4 mean_b=221.2 p=0.9807
+  isolations       mean_a=64.44 mean_b=65.08 p=0.4987
+  torch_burnouts   mean_a=294 mean_b=289.5 p=0.5812
+  observable_sum   mean_a=2463 mean_b=2375 p=0.106
+  chars            mean_a=70.28 mean_b=62 p=0.1446
+
+## lc_no_chanceBeckham vs lc_full
+  arrivals         mean_a=365.8 mean_b=542.6 p=1.15e-14
+  colonize         mean_a=44.64 mean_b=85.4 p=1.542e-09
+  fail             mean_a=205.2 mean_b=277.6 p=5.841e-10
+  clear            mean_a=149.8 mean_b=221.2 p=3.222e-10
+  isolations       mean_a=65.38 mean_b=65.08 p=0.8874
+  torch_burnouts   mean_a=205.2 mean_b=289.5 p=7.021e-14
+  observable_sum   mean_a=2414 mean_b=2375 p=0.4798
+  chars            mean_a=65.36 mean_b=62 p=0.6334
+
+## lc_no_allele vs lc_full
+  arrivals         mean_a=545.6 mean_b=542.6 p=0.7097
+  colonize         mean_a=90.06 mean_b=85.4 p=0.6441
+  fail             mean_a=275.7 mean_b=277.6 p=0.9231
+  clear            mean_a=235.6 mean_b=221.2 p=0.1355
+  isolations       mean_a=66.74 mean_b=65.08 p=0.1862
+  torch_burnouts   mean_a=292.2 mean_b=289.5 p=0.8093
+  observable_sum   mean_a=2400 mean_b=2375 p=0.7329
+  chars            mean_a=70.04 mean_b=62 p=0.1541
+
+## lc_no_named vs lc_full
+  arrivals         mean_a=391.7 mean_b=542.6 p=3.093e-12
+  colonize         mean_a=50.88 mean_b=85.4 p=1.971e-07
+  fail             mean_a=214.8 mean_b=277.6 p=1.366e-08
+  clear            mean_a=159.1 mean_b=221.2 p=1.939e-07
+  isolations       mean_a=65.38 mean_b=65.08 p=0.6939
+  torch_burnouts   mean_a=209.3 mean_b=289.5 p=3.676e-13
+  observable_sum   mean_a=2365 mean_b=2375 p=0.7774
+  chars            mean_a=64.76 mean_b=62 p=0.6283
+
+## default_noburn vs default (paired)
+  arrivals         mean_a=47.7 mean_b=49.17 mean_diff=-1.467 identical=27 n=30 p=0.1088
+  colonize         mean_a=4.4 mean_b=4.567 mean_diff=-0.1667 identical=19 n=30 p=0.4638
+  fail             mean_a=28.57 mean_b=30.5 mean_diff=-1.933 identical=11 n=30 p=0.01047
+  clear            mean_a=11.2 mean_b=15.57 mean_diff=-4.367 identical=1 n=30 p=2.358e-06
+  isolations       mean_a=66.57 mean_b=65.8 mean_diff=0.7667 identical=1 n=30 p=0.4556
+  torch_burnouts   mean_a=0 mean_b=106.9 mean_diff=-106.9 identical=0 n=30 p=1.714e-06
+  observable_sum   mean_a=2529 mean_b=2499 mean_diff=30.73 identical=0 n=30 p=0.7971
+  chars            mean_a=68.8 mean_b=68.8 mean_diff=0 identical=30 n=30 p=1
+
+## lc_noburn vs lc_full
+  arrivals         mean_a=193.1 mean_b=542.6 p=9.378e-14
+  colonize         mean_a=26.3 mean_b=85.4 p=2.009e-12
+  fail             mean_a=134.4 mean_b=277.6 p=9.397e-14
+  clear            mean_a=41.1 mean_b=221.2 p=9.375e-14
+  isolations       mean_a=62.13 mean_b=65.08 p=0.00318
+  torch_burnouts   mean_a=0 mean_b=289.5 p=1.957e-14
+  observable_sum   mean_a=2548 mean_b=2375 p=0.06597
+  chars            mean_a=60 mean_b=62 p=0.7647
+
+## arrival sweep (default circuit, arrival coin p)
+  p=0.1: arrivals=16.6 colonize=1.6 fail=10.9 clear=5.0 isolations=65.6 observable_sum=2517.5 levy_total=554.0
+  p=0.25: arrivals=35.6 colonize=3.2 fail=22.6 clear=11.0 isolations=65.6 observable_sum=2517.5 levy_total=769.1
+  p=0.5: arrivals=48.7 colonize=5.1 fail=30.6 clear=14.6 isolations=65.6 observable_sum=2517.5 levy_total=935.4
+  p=0.75: arrivals=35.7 colonize=3.1 fail=24.4 clear=8.9 isolations=65.6 observable_sum=2517.5 levy_total=789.4
+  p=0.9: arrivals=18.1 colonize=1.6 fail=12.8 clear=5.0 isolations=65.6 observable_sum=2517.5 levy_total=596.5
+
+## colonize ~ arrivals across 450 runs: r=0.875 R2=0.765
+  fail ~ arrivals r=0.958
+  clear ~ arrivals r=0.959
+  isolations ~ arrivals r=0.014
+  torch_burnouts ~ arrivals r=0.916
+  levy_total ~ arrivals r=0.993
+  default only: colonize ~ arrivals r=-0.156
+  default only: colonize ~ torch_burnouts r=0.170
+  default only: colonize ~ isolations r=0.122
+  default only: colonize ~ S_max r=0.430
+  default only: colonize ~ pressure_max r=-0.108
+  default only: colonize ~ sponge_sum r=-0.057
+  default+lc: colonize ~ arrivals R2=0.812; + burnouts R2=0.815; coefs [-10.44584456   0.13952678   0.07232923]
+
+## PrinciplesGate / other fire counts across ALL 590 runs
+  accept_human_pain: total=0 runs_with_any=0
+  reroute_frustration: total=0 runs_with_any=0
+  lowH: total=188 runs_with_any=9
+  tension_mode: total=0 runs_with_any=0
+  inversion_fail: total=0 runs_with_any=0
+  reseat: total=67201 runs_with_any=590
+  max S anywhere: 14  max frust strength: 6  max pressure strength: 15
+
+## output structure
+  default: {"chars": 3478, "H_bits": 6.256756533805005, "H_max": 6.285402218862249, "chi2": 135.65612420931575, "chi_p": 4.241155293937819e-05, "step_chi_p": 0.0, "top_steps": [[1, 0.12], [2, 0.045], [72, 0.042], [65, 0.031], [8, 0.03]], "uniform_step": 0.013}
+  life_chance: {"chars": 3100, "H_bits": 6.258067894983151, "H_max": 6.285402218862249, "chi2": 115.26064516129033, "chi_p": 0.003118840819216544, "step_chi_p": 2.830709924812552e-53, "top_steps": [[1, 0.035], [8, 0.025], [72, 0.024], [15, 0.022], [3, 0.021]], "uniform_step": 0.013}
+  all: {"chars": 39466, "H_bits": 6.282381866396677, "H_max": 6.285402218862249, "chi2": 165.05174073886386, "chi_p": 2.2915322430239788e-08, "step_chi_p": 0.0, "top_steps": [[1, 0.089], [72, 0.033], [2, 0.032], [8, 0.027], [65, 0.025]], "uniform_step": 0.013}
+  true-uniform baseline (same lengths as default): {"chars": 3478, "H_bits": 6.2692574804324295, "H_max": 6.285402218862249, "chi2": 77.43645773433008, "chi_p": 0.46460692481113036, "step_chi_p": 0.7164205749233313, "top_steps": [[57, 0.018], [36, 0.017], [68, 0.016], [61, 0.016], [51, 0.016]], "uniform_step": 0.013}
