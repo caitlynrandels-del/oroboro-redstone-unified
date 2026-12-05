@@ -98,3 +98,8 @@ DrY#>d58@RZ#%~81*N>H
 ```
 
 `out/life_chance_tracks_20261129T040333Z-d39d19.json` is the audit log of an earlier life-chance run, made before the named tracks were added. Its output was `MJ%867d7U8YD%UI%7QBhugvGHIAxuV?S*SMRV6zjew+06RQZTme=yZ!6uHylniqkZH>QMo5DtmKRZlm.=cAk5*^rwNO@1zfMEGEAAsrzmntBRO`.
+
+## Copyright / License
+Copyright (c) 2026 Caitlyn Connor Randels. All rights reserved.
+
+Viewing and interacting with the site at https://ccrandels.com/ is permitted. Copying, modifying, redistributing, or reusing the code, design, data, or concepts (including Oroboro, Orb logic, Unified System, and RMF) without written permission is prohibited.
